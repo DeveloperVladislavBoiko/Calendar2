@@ -1,0 +1,110 @@
+﻿<Window x:Class="Calendar.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Calendar"
+        Title="CalendarWindow" Height="450" Width="800"
+        Background="DarkCyan">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+
+            <!--RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/-->
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" 
+                   Text="Выбор даты:" 
+                   Foreground="White" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="5"/>
+
+        <Calendar Grid.Row="1" Grid.Column="0" Grid.RowSpan="6"
+                  SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                  Margin="5"/>
+
+        <TextBlock Grid.Row="6" Grid.Column="0" 
+                   Text="События в этот день:" 
+                   Foreground="White" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="5"/>
+
+        <ListBox Grid.Column="0" Grid.Row="7" Grid.RowSpan="8" 
+                 x:Name="MyListBox" Margin="5,5,5,5"
+                 ItemsSource="{Binding DayEvents}"
+                 SelectedItem="{Binding SelectedEvent, Mode=TwoWay}"/>
+
+        <TextBlock Text="Информация по выбранному событию:" 
+                   Foreground="White" FontWeight="Bold"
+                   Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" 
+                   Margin="5,5,5,5" VerticalAlignment="Center" 
+                   HorizontalAlignment="Center"/>
+
+        <TextBlock Text="Время начала:" Foreground="White" 
+                   Grid.Column="1" Grid.Row="1" Margin="5,5,5,5"/>
+        <TextBox Text="{Binding SelectedEvent.TimeString, Mode=TwoWay, 
+                      StringFormat='{}{0:HH\\:mm}'}"  
+                 Foreground="Black" 
+                 Grid.Column="1" Grid.ColumnSpan="3" Grid.Row="2" Margin="5,5,5,5"/>
+
+        <TextBlock Text="Название события:" Foreground="White" 
+                   Grid.Column="1" Grid.Row="3" Margin="5,5,5,5"/>
+        <TextBox Text="{Binding SelectedEvent.NameEventString, Mode=TwoWay}"  
+                 Grid.Column="1" Grid.ColumnSpan="3" Grid.Row="4" Margin="5,5,5,5" />
+
+        <TextBlock Text="Описание: " Foreground="White" 
+                   Grid.Column="1" Grid.Row="5" Margin="5,5,5,5"/>
+        <TextBox Text="{Binding SelectedEvent.Opisanie, Mode=TwoWay}" 
+                 Foreground="Black" 
+                 Grid.Column="1" Grid.ColumnSpan="3" Grid.Row="6" Margin="5,5,5,5" />
+
+        <TextBlock Text="Дополнительные сведения:" Foreground="White" 
+                   Grid.Column="1" Grid.Row="7" Margin="5,5,5,5"/>
+        <TextBox Text="{Binding SelectedEvent.AdditionalInformationString, Mode=TwoWay}" 
+                 Foreground="Black" 
+                 Grid.Column="1" Grid.Row="8" Grid.ColumnSpan="3" Margin="5,5,5,5" />
+
+        <TextBlock Text="Итоги события:" Foreground="White" 
+                   Grid.Column="1" Grid.Row="9" Margin="5,5,5,5"/>
+        <TextBox Text="{Binding SelectedEvent.ItogString, Mode=TwoWay}" 
+                 Foreground="Black" 
+                 Grid.Column="1" Grid.Row="10" Margin="5,5,5,5" Grid.ColumnSpan="3" />
+
+        <Button Content="Добавить заметку"   Foreground="Black" 
+                Grid.Column="1" Grid.Row="11" Margin="5,5,5,5"
+                Command="{Binding AddCommand}"/>
+
+        <Button Content="Сохранить изменения" Foreground="Black" 
+                Grid.Column="2" Grid.Row="11" Margin="5,5,5,5"
+                Command="{Binding SaveCommand}"/>
+
+        <Button Content="Удалить выбранную заметку" Foreground="Black" 
+                Grid.Column="3" Grid.Row="11" Margin="5,5,5,5"
+                Command="{Binding DeleteCommand}"/>
+    </Grid>
+</Window>
